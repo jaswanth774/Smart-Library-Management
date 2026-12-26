@@ -134,15 +134,29 @@ VITE_API_URL=http://localhost:5000/api
 ![Overdue Books](screenshots/Overdue.png)
 
 ---
+AI Development Experience (CodeZero)
 
-## AI Development Experience (CodeZero)
+During the development of the Smart Library Management System, CodeZero (Code0) was integrated directly into VS Code to assist with middleware verification, core business logic drafting, API client setup, frontend validation review, and repository documentation. Rather than blindly accepting generated snippets, every suggestion was reviewed, aligned with the project's Mongoose schemas, and tested end-to-end against MongoDB Atlas.
 
-During the development of the Smart Library Management System, **CodeZero** was integrated directly into VS Code to accelerate boilerplate generation, validate business logic edge cases, and review frontend-backend integration. Having an AI assistant inside the editor made it much faster to verify Mongoose schema rules, check stock decrement/increment edge cases, and structure clean modular REST endpoints while maintaining full understanding and control over every file.
+Specific Tasks Where CodeZero Was Used
 
-### Specific Tasks Where CodeZero Was Used
-
-1. **JWT Authentication & Middleware Review:** Used CodeZero to review `authMiddleware.js` and `authController.js` to ensure Bearer tokens are properly verified and password hashes are excluded from API responses.
-2. **Book Issue & Return Business Logic (`borrowController.js`):** Prompted CodeZero to draft and verify core transaction rules—ensuring `availableCopies > 0`, validating `dueDate >= issueDate`, preventing double returns, and dynamically flagging overdue records.
-3. **Axios JWT Interceptor Setup (`src/api/axios.js`):** Used CodeZero to structure the centralized Axios instance that reads `VITE_API_URL` and attaches the stored JWT token to outgoing requests.
-4. **Frontend Form Validation & UX Review:** Used CodeZero to review the React pages (`Books.jsx`, `Students.jsx`, `IssueBook.jsx`) for input validation, error alerts, and user feedback states.
-5. **Project Documentation & Git Ignore Structure:** Used CodeZero to outline the root `.gitignore` rules and `README.md` structure so sensitive `.env` credentials remain excluded from version control.
+1. JWT Authentication & Middleware Review (authMiddleware.js & authController.js)
+	• How it helped: Reviewed the Bearer token extraction flow and password verification logic to ensure protected routes reject missing or expired tokens cleanly.
+	• What I independently verified: Tested protected endpoints (/api/books, /api/students, /api/borrow) with and without the Authorization: Bearer <token> header and confirmed passwordHash is excluded from responses.
+	• Final outcome: Secured all library management routes with HTTP 401 handling and verified demo librarian login (admin@library.com).
+2. Book Issue & Return Business Logic (borrowController.js)
+	• How it helped: Drafted the core transaction handlers for issuing books, returning books, calculating dashboard stats, and detecting overdue records.
+	• What I independently verified: Aligned the generated status enums ("Issued", "Returned", "Overdue") with the Mongoose schema, tested zero-copy blocking (availableCopies === 0), checked dueDate >= issueDate validation, and prevented duplicate returns.
+	• Final outcome: Accurate real-time inventory tracking where issuing decrements availableCopies and returning increments it safely.
+3. Axios JWT Interceptor Setup (frontend/src/api/axios.js)
+	• How it helped: Structured a centralized Axios instance using import.meta.env.VITE_API_URL with request and response interceptors.
+	• What I independently verified: Inspected network requests in browser DevTools to confirm the JWT token is attached automatically and that 401 responses clear localStorage and redirect to /login.
+	• Final outcome: Clean, reusable API client across all React pages without repetitive header boilerplate.
+4. Frontend Form Validation & User Feedback Review (frontend/src/pages/)
+	• How it helped: Reviewed Books.jsx, Students.jsx, and IssueBook.jsx to improve input validation and clear success/error alert banners.
+	• What I independently verified: Tested duplicate ISBN and duplicate roll number submissions in the UI to ensure backend validation errors render clearly to the user.
+	• Final outcome: Responsive, user-friendly forms with immediate feedback and disabled selection for out-of-stock books.
+5. Repository Structure, .gitignore, and Documentation (README.md)
+	• How it helped: Outlined the root .gitignore rules and structured the README.md sections for setup, architecture, and screenshots.
+	• What I independently verified: Ran git status before pushing to confirm backend/.env, frontend/.env, and node_modules/ were completely excluded from version control while .env.example templates remained intact.
+	• Final outcome: A clean, secure, self-documented public GitHub repository ready for evaluation.
