@@ -140,23 +140,33 @@ During the development of the Smart Library Management System, CodeZero (Code0) 
 
 Specific Tasks Where CodeZero Was Used
 
+
 1. JWT Authentication & Middleware Review (authMiddleware.js & authController.js)
-	• How it helped: Reviewed the Bearer token extraction flow and password verification logic to ensure protected routes reject missing or expired tokens cleanly.
-	• What I independently verified: Tested protected endpoints (/api/books, /api/students, /api/borrow) with and without the Authorization: Bearer <token> header and confirmed passwordHash is excluded from responses.
-	• Final outcome: Secured all library management routes with HTTP 401 handling and verified demo librarian login (admin@library.com).
+
+• How it helped: Reviewed the Bearer token extraction flow and password verification logic to ensure protected routes reject missing or expired tokens cleanly.
+• What I independently verified: Tested protected endpoints (/api/books, /api/students, /api/borrow) with and without the Authorization: Bearer <token> header and confirmed passwordHash is excluded from responses.
+• Final outcome: Secured all library management routes with HTTP 401 handling and verified demo librarian login (admin@library.com).
+
 2. Book Issue & Return Business Logic (borrowController.js)
-	• How it helped: Drafted the core transaction handlers for issuing books, returning books, calculating dashboard stats, and detecting overdue records.
-	• What I independently verified: Aligned the generated status enums ("Issued", "Returned", "Overdue") with the Mongoose schema, tested zero-copy blocking (availableCopies === 0), checked dueDate >= issueDate validation, and prevented duplicate returns.
-	• Final outcome: Accurate real-time inventory tracking where issuing decrements availableCopies and returning increments it safely.
+
+• How it helped: Drafted the core transaction handlers for issuing books, returning books, calculating dashboard stats, and detecting overdue records.
+• What I independently verified: Aligned the generated status enums ("Issued", "Returned", "Overdue") with the Mongoose schema, tested zero-copy blocking (availableCopies === 0), checked dueDate >= issueDate validation, and prevented duplicate returns.
+• Final outcome: Accurate real-time inventory tracking where issuing decrements availableCopies and returning increments it safely.
+
 3. Axios JWT Interceptor Setup (frontend/src/api/axios.js)
-	• How it helped: Structured a centralized Axios instance using import.meta.env.VITE_API_URL with request and response interceptors.
-	• What I independently verified: Inspected network requests in browser DevTools to confirm the JWT token is attached automatically and that 401 responses clear localStorage and redirect to /login.
-	• Final outcome: Clean, reusable API client across all React pages without repetitive header boilerplate.
+
+• How it helped: Structured a centralized Axios instance using import.meta.env.VITE_API_URL with request and response interceptors.
+• What I independently verified: Inspected network requests in browser DevTools to confirm the JWT token is attached automatically and that 401 responses clear localStorage and redirect to /login.
+• Final outcome: Clean, reusable API client across all React pages without repetitive header boilerplate.
+
 4. Frontend Form Validation & User Feedback Review (frontend/src/pages/)
-	• How it helped: Reviewed Books.jsx, Students.jsx, and IssueBook.jsx to improve input validation and clear success/error alert banners.
-	• What I independently verified: Tested duplicate ISBN and duplicate roll number submissions in the UI to ensure backend validation errors render clearly to the user.
-	• Final outcome: Responsive, user-friendly forms with immediate feedback and disabled selection for out-of-stock books.
+
+• How it helped: Reviewed Books.jsx, Students.jsx, and IssueBook.jsx to improve input validation and clear success/error alert banners.
+• What I independently verified: Tested duplicate ISBN and duplicate roll number submissions in the UI to ensure backend validation errors render clearly to the user.
+• Final outcome: Responsive, user-friendly forms with immediate feedback and disabled selection for out-of-stock books.
+
 5. Repository Structure, .gitignore, and Documentation (README.md)
-	• How it helped: Outlined the root .gitignore rules and structured the README.md sections for setup, architecture, and screenshots.
-	• What I independently verified: Ran git status before pushing to confirm backend/.env, frontend/.env, and node_modules/ were completely excluded from version control while .env.example templates remained intact.
-	• Final outcome: A clean, secure, self-documented public GitHub repository ready for evaluation.
+
+• How it helped: Outlined the root .gitignore rules and structured the README.md sections for setup, architecture, and screenshots.
+• What I independently verified: Ran git status before pushing to confirm backend/.env, frontend/.env, and node_modules/ were completely excluded from version control while .env.example templates remained intact.
+• Final outcome: A clean, secure, self-documented public GitHub repository ready for evaluation.
